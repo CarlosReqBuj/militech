@@ -37,6 +37,15 @@ body::before {
     background-repeat: no-repeat;
 }
 
+.scrollbar-subtle {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, currentColor 25%, transparent) transparent;
+}
+
+.scrollbar-subtle:hover {
+    scrollbar-color: color-mix(in srgb, currentColor 45%, transparent) transparent;
+}
+
 /* ===== Animación Muro Negro ===== */
 .muro {
     position: fixed;

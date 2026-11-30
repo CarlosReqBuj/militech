@@ -113,14 +113,14 @@ async function InfoEmpleado({ params }) {
     mb-2
 "
             >
-                <div className="w-full sm:w-auto sm:min-w-160px">
+                <div className="w-full sm:w-auto sm:min-w-[160px]">
                     <BotonEliminarEmpleado
                         id={empleadoId}
                         nombre={`${nombre} ${apellidos}`}
                     />
                 </div>
 
-                <div className="w-full sm:w-auto sm:min-w-160px">
+                <div className="w-full sm:w-auto sm:min-w-[160px]">
                     <BotonModificarEmpleado
                         empleado={{
                             id: empleado.id,

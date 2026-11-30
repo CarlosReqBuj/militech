@@ -37,7 +37,7 @@ export default function DetalleDato({
                 {etiqueta}
             </dt>
             <dd
-                className={`mt-1 break-words text-sm font-medium sm:text-base ${estados[estado] ?? estilo.valor}`}
+                className={`mt-1 wrap-break-word text-sm font-medium sm:text-base ${estados[estado] ?? estilo.valor}`}
             >
                 {children ?? "Sin información"}
             </dd>

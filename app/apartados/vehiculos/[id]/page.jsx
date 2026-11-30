@@ -98,14 +98,14 @@ async function InfoVehiculo({ params }) {
                 sm:justify-end
                 sm:gap-4"
             >
-                <div className="w-full sm:w-auto sm:min-w-160px">
+                <div className="w-full sm:w-auto sm:min-w-[160px]">
                     <BotonEliminarVehiculo
                         id={vehiculoId}
                         matricula={matricula}
                     />
                 </div>
 
-                <div className="w-full sm:w-auto sm:min-w-160px">
+                <div className="w-full sm:w-auto sm:min-w-[160px]">
                     <BotonModificarVehiculo
                         vehiculo={{
                             id: vehiculo.id,

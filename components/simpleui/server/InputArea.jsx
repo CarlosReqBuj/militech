@@ -3,7 +3,7 @@ const classInput = `peer disabled:text-zinc-400 placeholder-zinc-400
                     text-zinc-800 dark:text-zinc-100 bg-zinc-50 dark:bg-zinc-800                     
                     font-semibold text-xl p-4 rounded-xl border border-zinc-200 dark:border-zinc-700 
                     focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all
-                    w-full resize-none scrollbar-thin scrollbar-thumb-current/20
+                    w-full resize-none scrollbar-subtle
                    `
 
 const classLabel = `absolute left-3.75 top-0 -translate-y-1/2

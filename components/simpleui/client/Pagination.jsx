@@ -84,7 +84,7 @@ export function Pagination({ pages }) {
                 </div>
             )}
 
-            <div className="max-w-60 flex items-center overflow-hidden overflow-x-auto scrollbar-thin scrollbar-thumb-slate-100 dark:scrollbar-thumb-slate-700 hover:scrollbar-thumb-slate-500">
+            <div className="max-w-60 flex items-center overflow-hidden overflow-x-auto scrollbar-subtle">
                 {Array.from(
                     { length: pages },
                     (_, i) => i + 1

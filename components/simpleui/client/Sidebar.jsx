@@ -44,8 +44,7 @@ export function Sidebar({
                     dark:bg-slate-800
                     shadow-xl
                     outline-none
-                    scrollbar-thin
-                    scrollbar-track-transparent
+                    scrollbar-subtle
     
                     ${className}
                 `}

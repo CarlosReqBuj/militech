@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Anterior from "@/components/BotonFlechaAnterior";
-import ListaVehiculos from "@/components/vehiculos/ListaVehiculos";
+import ListaEntidad from "@/components/ListaEntidad";
 import BotonAñadirVehiculo from "@/components/vehiculos/BotonAñadirVehiculo";
 import { prisma } from "@/lib/prisma";
 
@@ -49,7 +49,7 @@ export default function Vehiculos() {
 
                 <div className="w-full max-w-6xl">
                     <Suspense>
-                        <ListaVehiculos />
+                        <ListaEntidad entidad="vehiculo" />
                     </Suspense>
                 </div>
             </div>

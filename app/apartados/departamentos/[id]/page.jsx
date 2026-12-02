@@ -1,8 +1,7 @@
 import { Suspense } from "react";
 import Anterior from "@/components/BotonFlechaAnterior";
 import DetalleDato from "@/components/DetalleDato";
-import ListaEmpleados from "@/components/empleados/ListaEmpleados";
-import ListaVehiculos from "@/components/vehiculos/ListaVehiculos";
+import ListaEntidad from "@/components/ListaEntidad";
 import { prisma } from "@/lib/prisma";
 
 export default function Page({ params }) {
@@ -98,7 +97,7 @@ async function InfoDepartamento({ params }) {
                             </p>
                         }
                     >
-                        <ListaEmpleados departamentoId={departamentoId} />
+                        <ListaEntidad entidad="empleado" departamentoId={departamentoId} />
                     </Suspense>
                 </section>
 
@@ -110,7 +109,7 @@ async function InfoDepartamento({ params }) {
                             </p>
                         }
                     >
-                        <ListaVehiculos departamentoId={departamentoId} />
+                        <ListaEntidad entidad="vehiculo" departamentoId={departamentoId} />
                     </Suspense>
                 </section>
             </div>

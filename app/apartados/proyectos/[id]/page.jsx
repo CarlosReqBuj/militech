@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import AnteriorRojo from "@/components/BotonFlechaAnteriorRojo";
+import Anterior from "@/components/BotonFlechaAnterior";
 import DetalleDato from "@/components/DetalleDato";
-import { CardDepartamento } from "@/components/departamentos/CardDepartamento";
-import ListaEmpleados from "@/components/empleados/ListaEmpleados";
+import CardEntidad from "@/components/CardEntidad";
+import ListaEntidad from "@/components/ListaEntidad";
 import { prisma } from "@/lib/prisma";
 
 export default function Proyectos({ params }) {
@@ -25,7 +25,7 @@ export default function Proyectos({ params }) {
                 sm:p-8"
             >
                 <div className="absolute left-4 top-4 sm:left-6 sm:top-6">
-                    <AnteriorRojo />
+                    <Anterior color="rojo" />
                 </div>
 
                 <h1
@@ -139,7 +139,7 @@ async function InfoProyectos({ params }) {
                     <h2 className="mb-4 text-xl font-bold text-red-500">
                         Departamento
                     </h2>
-                    <CardDepartamento data={departamento} />
+                    <CardEntidad entidad="departamento" data={departamento} />
                 </section>
 
                 <section className="min-w-0 overflow-x-auto rounded-xl border-4 border-red-500 p-3 sm:p-4">
@@ -150,7 +150,7 @@ async function InfoProyectos({ params }) {
                             </p>
                         }
                     >
-                        <ListaEmpleados proyectoId={proyectoId} />
+                        <ListaEntidad entidad="empleado" proyectoId={proyectoId} />
                     </Suspense>
                 </section>
             </div>

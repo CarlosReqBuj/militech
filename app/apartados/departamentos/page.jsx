@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Anterior from "@/components/BotonFlechaAnterior";
-import ListaDepartamentos from "@/components/departamentos/ListaDepartamentos";
+import ListaEntidad from "@/components/ListaEntidad";
 
 export default function Departamentos() {
     return (
@@ -47,7 +47,7 @@ export default function Departamentos() {
                             </p>
                         }
                     >
-                        <ListaDepartamentos />
+                        <ListaEntidad entidad="departamento" />
                     </Suspense>
                 </div>
             </div>

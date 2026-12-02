@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
 import Anterior from "@/components/BotonFlechaAnterior";
-import ListaEmpleados from "@/components/empleados/ListaEmpleados";
+import ListaEntidad from "@/components/ListaEntidad";
 import BotonAñadirEmpleado from "@/components/empleados/BotonAñadirEmpleado";
 
 export default function Empleados() {
@@ -55,7 +55,7 @@ export default function Empleados() {
                             </p>
                         }
                     >
-                        <ListaEmpleados />
+                        <ListaEntidad entidad="empleado" />
                     </Suspense>
                 </div>
             </div>

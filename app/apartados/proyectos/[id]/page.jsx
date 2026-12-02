@@ -3,7 +3,7 @@ import Anterior from "@/components/BotonFlechaAnterior";
 import DetalleDato from "@/components/DetalleDato";
 import CardEntidad from "@/components/CardEntidad";
 import ListaEntidad from "@/components/ListaEntidad";
-import { prisma } from "@/lib/prisma";
+import { parsearId, prisma } from "@/lib/prisma";
 
 export default function Proyectos({ params }) {
     return (
@@ -60,7 +60,13 @@ export default function Proyectos({ params }) {
 
 async function InfoProyectos({ params }) {
     const { id } = await params;
-    const proyectoId = Number(id);
+    const proyectoId = parsearId(id);
+
+    if (!proyectoId) {
+        return (
+            <p className="text-center text-red-500">Proyecto no encontrado</p>
+        );
+    }
 
     const proyecto = await prisma.proyecto.findUnique({
         where: { id: proyectoId },

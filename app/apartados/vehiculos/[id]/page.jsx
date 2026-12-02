@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Anterior from "@/components/BotonFlechaAnterior";
 import DetalleDato from "@/components/DetalleDato";
-import { prisma } from "@/lib/prisma";
+import { parsearId, prisma } from "@/lib/prisma";
 import ListaEntidad from "@/components/ListaEntidad";
 import CardEntidad from "@/components/CardEntidad";
 import { Modal } from "@/components/simpleui";
@@ -63,7 +63,15 @@ export default function Page({ params }) {
 
 async function InfoVehiculo({ params }) {
     const { id } = await params;
-    const vehiculoId = Number(id);
+    const vehiculoId = parsearId(id);
+
+    if (!vehiculoId) {
+        return (
+            <p className="text-center text-yellow-300">
+                Vehículo no encontrado
+            </p>
+        );
+    }
 
     const [vehiculo, departamentos] = await Promise.all([
         prisma.vehiculo.findUnique({

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Anterior from "@/components/BotonFlechaAnterior";
 import DetalleDato from "@/components/DetalleDato";
 import ListaEntidad from "@/components/ListaEntidad";
-import { prisma } from "@/lib/prisma";
+import { parsearId, prisma } from "@/lib/prisma";
 
 export default function Page({ params }) {
     return (
@@ -59,7 +59,15 @@ export default function Page({ params }) {
 
 async function InfoDepartamento({ params }) {
     const { id } = await params;
-    const departamentoId = Number(id);
+    const departamentoId = parsearId(id);
+
+    if (!departamentoId) {
+        return (
+            <p className="text-center text-yellow-300">
+                Departamento no encontrado
+            </p>
+        );
+    }
 
     const departamento = await prisma.departamento.findUnique({
         where: { id: departamentoId },

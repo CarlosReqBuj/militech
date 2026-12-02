@@ -33,7 +33,7 @@ export const Modal = ({ children, trigger, className = "" }) => {
                 onClick={handleDialogClick}
                 // className="w-[clamp(500px,50%,1000px)] m-auto p-0 backdrop:bg-black/50 overflow-hidden rounded-lg outline-none shadow-md shadow-neutral-400/50"
                 className="
-                    m-auto w-[clamp(500px,50%,1000px)]
+                    m-auto w-[min(calc(100%-1.5rem),1000px)] sm:w-[clamp(500px,50%,1000px)]
                     overflow-hidden rounded-lg p-0
                     outline-none
                     shadow-md shadow-neutral-400/50

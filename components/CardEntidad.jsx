@@ -34,7 +34,15 @@ export default function CardEntidad({ entidad, data }) {
                         <p className="text-zinc-300">{data.modelo}</p>
                     </div>
                     <p className="text-zinc-300">{data.tipo}</p>
-                    <p className="text-zinc-300">{data.operativo}</p>
+                    <p
+                        className={
+                            data.operativo
+                                ? "text-emerald-300"
+                                : "text-rose-300"
+                        }
+                    >
+                        {data.operativo ? "Operativo" : "No disponible"}
+                    </p>
                 </Link>
             </div>
         );

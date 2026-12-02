@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { toast } from "sonner";
 import BotonGenerico from "@/components/BotonGenerico";
@@ -61,20 +61,17 @@ export default function BotonModificarEmpleado({
         );
     }
 
-    // Sincronizar los checkboxes con el estado
-    useEffect(() => {
-        if (!formRef.current) return;
+    function abrirModal() {
+        setDepartamentoSeleccionado(String(empleado.departamentoId));
+        setVehiculosSeleccionados((empleado.vehiculosIds ?? []).map(String));
+        dialogRef.current?.showModal();
+    }
 
-        const checkboxes = formRef.current.querySelectorAll(
-            'input[name="vehiculos"]',
-        );
-
-        checkboxes.forEach((checkbox) => {
-            checkbox.checked = vehiculosSeleccionados.includes(
-                String(checkbox.value),
-            );
-        });
-    }, [vehiculosSeleccionados]);
+    function restaurarFormulario() {
+        formRef.current?.reset();
+        setDepartamentoSeleccionado(String(empleado.departamentoId));
+        setVehiculosSeleccionados((empleado.vehiculosIds ?? []).map(String));
+    }
 
     async function enviar(formData) {
         try {
@@ -97,13 +94,13 @@ export default function BotonModificarEmpleado({
 
     return (
         <>
-            <BotonGenerico onClick={() => dialogRef.current?.showModal()}>
+            <BotonGenerico onClick={abrirModal}>
                 Modificar empleado
             </BotonGenerico>
 
             <dialog
                 ref={dialogRef}
-                onClose={() => formRef.current?.reset()}
+                onClose={restaurarFormulario}
                 className="m-auto max-h-[95dvh] w-[calc(100%-1.5rem)] max-w-4xl rounded-xl border-4 border-yellow-300 bg-neutral-950 p-0 backdrop:bg-black/70"
             >
                 <div className="p-4 sm:p-6">
@@ -133,7 +130,6 @@ export default function BotonModificarEmpleado({
                                 Apellidos
                                 <input
                                     name="apellidos"
-                                    required
                                     defaultValue={empleado.apellidos}
                                     className={inputClase}
                                 />
@@ -169,6 +165,7 @@ export default function BotonModificarEmpleado({
                                     type="number"
                                     step="0.01"
                                     min="0"
+                                    max="99999999.99"
                                     required
                                     defaultValue={empleado.salario}
                                     className={inputClase}

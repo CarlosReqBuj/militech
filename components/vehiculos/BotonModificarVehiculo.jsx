@@ -68,7 +68,7 @@ export default function BotonModificarVehiculo({
                     </h2>
 
                     <form
-                        key={vehiculo.id}
+                        key={JSON.stringify(vehiculo)}
                         ref={formRef}
                         action={enviar}
                         className="flex flex-col gap-4"

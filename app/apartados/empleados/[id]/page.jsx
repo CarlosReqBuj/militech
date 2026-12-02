@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { prisma } from "@/lib/prisma";
+import { parsearId, prisma } from "@/lib/prisma";
 import Anterior from "@/components/BotonFlechaAnterior";
 import DetalleDato from "@/components/DetalleDato";
 import ListaEntidad from "@/components/ListaEntidad";
@@ -62,7 +62,15 @@ export default function Page({ params }) {
 
 async function InfoEmpleado({ params }) {
     const { id } = await params;
-    const empleadoId = Number(id);
+    const empleadoId = parsearId(id);
+
+    if (!empleadoId) {
+        return (
+            <p className="text-center text-yellow-300">
+                Empleado no encontrado
+            </p>
+        );
+    }
 
     const [empleado, departamentos, cargos, vehiculos] = await Promise.all([
         prisma.empleado.findUnique({
@@ -117,7 +125,7 @@ async function InfoEmpleado({ params }) {
                     <BotonEliminarEntidad
                         entidad="empleado"
                         id={empleadoId}
-                        nombre={`${nombre} ${apellidos}`}
+                        nombre={`${nombre} ${apellidos}`.trim()}
                     />
                 </div>
 

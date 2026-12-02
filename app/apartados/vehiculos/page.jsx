@@ -5,7 +5,9 @@ import BotonAñadirVehiculo from "@/components/vehiculos/BotonAñadirVehiculo";
 import { prisma } from "@/lib/prisma";
 
 async function FormularioAñadir() {
-    const departamentos = await prisma.departamento.findMany();
+    const departamentos = await prisma.departamento.findMany({
+        orderBy: { nombre: "asc" },
+    });
 
     return <BotonAñadirVehiculo departamentos={departamentos} />;
 }

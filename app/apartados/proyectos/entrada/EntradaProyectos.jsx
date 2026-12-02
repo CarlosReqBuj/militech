@@ -24,7 +24,9 @@ export default function EntradaProyectos() {
                 window.sessionStorage.removeItem(CLAVE_ANIMACION_MURO);
                 marca = marcaTexto ? JSON.parse(marcaTexto) : null;
             } catch {
-                window.sessionStorage.removeItem(CLAVE_ANIMACION_MURO);
+                try {
+                    window.sessionStorage.removeItem(CLAVE_ANIMACION_MURO);
+                } catch {}
             }
 
             autorizado.current =

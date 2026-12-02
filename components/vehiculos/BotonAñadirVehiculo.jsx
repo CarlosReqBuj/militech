@@ -57,6 +57,7 @@ export default function BotonAñadirVehiculo({ departamentos = [] }) {
 
             <dialog
                 ref={dialogRef}
+                onClose={() => formRef.current?.reset()}
                 className="m-auto max-h-[95dvh] w-[calc(100%-1.5rem)] max-w-4xl overflow-y-auto rounded-xl border-4 border-yellow-300 bg-neutral-950 p-0 text-gray-200 backdrop:bg-black/70"
             >
                 <div className="p-4 sm:p-6">

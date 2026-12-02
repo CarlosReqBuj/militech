@@ -27,6 +27,7 @@ export default function BotonAñadirEmpleado({
     vehiculos = [],
 }) {
     const dialogRef = useRef(null);
+    const formRef = useRef(null);
 
     const [departamentoSeleccionado, setDepartamentoSeleccionado] =
         useState("");
@@ -34,6 +35,11 @@ export default function BotonAñadirEmpleado({
     const vehiculosFiltrados = vehiculos.filter(
         (v) => String(v.departamentoId) === String(departamentoSeleccionado),
     );
+
+    function limpiarFormulario() {
+        formRef.current?.reset();
+        setDepartamentoSeleccionado("");
+    }
 
     async function enviar(formData) {
         try {
@@ -46,6 +52,7 @@ export default function BotonAñadirEmpleado({
             }
 
             toast.success("Empleado añadido");
+            limpiarFormulario();
             dialogRef.current?.close();
         } catch (error) {
             console.error("Error al añadir empleado:", error);
@@ -62,6 +69,7 @@ export default function BotonAñadirEmpleado({
 
             <dialog
                 ref={dialogRef}
+                onClose={limpiarFormulario}
                 className="m-auto max-h-[95dvh] w-[calc(100%-1.5rem)] max-w-4xl overflow-y-auto rounded-xl border-4 border-yellow-300 bg-neutral-950 p-0 backdrop:bg-black/70"
             >
                 <div className="p-4 sm:p-6">
@@ -69,7 +77,7 @@ export default function BotonAñadirEmpleado({
                         Nuevo empleado
                     </h2>
 
-                    <form action={enviar} className="flex flex-col gap-4">
+                    <form ref={formRef} action={enviar} className="flex flex-col gap-4">
                         {/* Datos personales */}
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                             <label className={labelClase}>
@@ -86,7 +94,6 @@ export default function BotonAñadirEmpleado({
                                 Apellidos
                                 <input
                                     name="apellidos"
-                                    required
                                     className={inputClase}
                                     placeholder="Silverhand"
                                 />
@@ -122,6 +129,7 @@ export default function BotonAñadirEmpleado({
                                     type="number"
                                     step="0.01"
                                     min="0"
+                                    max="99999999.99"
                                     required
                                     className={inputClase}
                                 />

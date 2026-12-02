@@ -1,19 +1,31 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { prisma } from "@/lib/prisma";
+import { parsearId, prisma } from "@/lib/prisma";
 import cloudinary from "@/lib/cloudinary";
 import path from "node:path";
+
+const TIPOS_VEHICULO = new Set([
+    "TERRESTRE",
+    "BLINDADO",
+    "AEREO",
+    "TRANSPORTE",
+]);
 
 async function imageUpload(file) {
     try {
         const buffer = Buffer.from(await file.arrayBuffer());
 
+        const nombreArchivo = path
+            .parse(file.name)
+            .name.replace(/[^a-zA-Z0-9_-]/g, "-")
+            .slice(0, 60) || "vehiculo";
+
         const result = await new Promise((resolve, reject) => {
             const stream = cloudinary.uploader.upload_stream(
                 {
                     asset_folder: "vehiculos",
-                    public_id: `${Date.now()}-${path.parse(file.name).name}`,
+                    public_id: `${Date.now()}-${nombreArchivo}`,
                     transformation: [
                         {
                             width: 512,
@@ -41,11 +53,11 @@ async function imageUpload(file) {
 }
 
 function validarImagen(file) {
-    if (!file || file.size === 0) {
+    if (!file || typeof file === "string" || file.size === 0) {
         return null;
     }
 
-    if (!file.type.startsWith("image/")) {
+    if (!file.type?.startsWith("image/")) {
         return "El archivo debe ser una imagen";
     }
 
@@ -56,34 +68,63 @@ function validarImagen(file) {
     return true;
 }
 
+function leerDatosVehiculo(formData) {
+    const matricula = formData.get("matricula")?.trim().toUpperCase();
+    const marca = formData.get("marca")?.trim();
+    const modelo = formData.get("modelo")?.trim();
+    const tipo = formData.get("tipo")?.trim();
+    const departamentoId = parsearId(formData.get("departamentoId"));
+    const operativo = formData.get("operativo") === "on";
+
+    if (!matricula || !marca || !modelo || !tipo) {
+        return {
+            error: "Todos los campos obligatorios deben estar completos",
+        };
+    }
+
+    if (!TIPOS_VEHICULO.has(tipo)) {
+        return {
+            error: "Selecciona un tipo de vehículo válido",
+        };
+    }
+
+    if (!departamentoId) {
+        return {
+            error: "Selecciona un departamento válido",
+        };
+    }
+
+    return {
+        datos: {
+            matricula,
+            marca,
+            modelo,
+            tipo,
+            operativo,
+            departamentoId,
+        },
+    };
+}
+
+function revalidarVistasVehiculo(id) {
+    revalidatePath("/apartados/vehiculos");
+    revalidatePath("/apartados/departamentos/[id]", "page");
+    revalidatePath("/apartados/empleados/[id]", "page");
+
+    if (id) {
+        revalidatePath(`/apartados/vehiculos/${id}`);
+    }
+}
+
 export async function crearVehiculo(prevState, formData) {
     try {
-        const matricula = formData.get("matricula")?.trim().toUpperCase();
+        const lectura = leerDatosVehiculo(formData);
+        if (lectura.error) return { error: lectura.error };
 
-        const marca = formData.get("marca")?.trim();
-        const modelo = formData.get("modelo")?.trim();
-        const tipo = formData.get("tipo")?.trim();
+        const { datos } = lectura;
 
-        const departamentoId = Number(formData.get("departamentoId"));
-
-        const operativo = formData.get("operativo") === "on";
-
-        // Validar campos
-        if (!matricula || !marca || !modelo || !tipo) {
-            return {
-                error: "Todos los campos obligatorios deben estar completos",
-            };
-        }
-
-        if (!Number.isInteger(departamentoId) || departamentoId <= 0) {
-            return {
-                error: "Selecciona un departamento válido",
-            };
-        }
-
-        // Comprobar matrícula
         const existente = await prisma.vehiculo.findUnique({
-            where: { matricula },
+            where: { matricula: datos.matricula },
         });
 
         if (existente) {
@@ -92,9 +133,7 @@ export async function crearVehiculo(prevState, formData) {
             };
         }
 
-        // Procesar fotografía
         let foto = formData.get("foto");
-
         const validacion = validarImagen(foto);
 
         if (typeof validacion === "string") {
@@ -113,22 +152,16 @@ export async function crearVehiculo(prevState, formData) {
             foto = null;
         }
 
-        // Crear vehículo
         const vehiculo = await prisma.vehiculo.create({
             data: {
-                matricula,
-                marca,
-                modelo,
-                tipo,
-                operativo,
+                ...datos,
                 foto,
-                departamentoId,
             },
         });
 
         console.log("Vehículo creado correctamente:", vehiculo.id);
 
-        revalidatePath("/apartados/vehiculos");
+        revalidarVistasVehiculo();
 
         return {
             type: "success",
@@ -157,17 +190,16 @@ export async function crearVehiculo(prevState, formData) {
 
 export async function eliminarVehiculo(id) {
     try {
-        id = Number(id);
+        const vehiculoId = parsearId(id);
 
-        if (!Number.isInteger(id) || id <= 0) {
+        if (!vehiculoId) {
             return {
                 error: "Identificador de vehículo no válido",
             };
         }
 
-        // Comprobar que existe
         const vehiculo = await prisma.vehiculo.findUnique({
-            where: { id },
+            where: { id: vehiculoId },
         });
 
         if (!vehiculo) {
@@ -176,12 +208,11 @@ export async function eliminarVehiculo(id) {
             };
         }
 
-        // Eliminar vehículo
         await prisma.vehiculo.delete({
-            where: { id },
+            where: { id: vehiculoId },
         });
 
-        revalidatePath("/apartados/vehiculos");
+        revalidarVistasVehiculo(vehiculoId);
 
         return {
             type: "success",
@@ -210,40 +241,21 @@ export async function eliminarVehiculo(id) {
 
 export async function actualizarVehiculo(id, formData) {
     try {
-        id = Number(id);
+        const vehiculoId = parsearId(id);
 
-        if (!Number.isInteger(id) || id <= 0) {
+        if (!vehiculoId) {
             return {
                 error: "Identificador de vehículo no válido",
             };
         }
 
-        const matricula = formData.get("matricula")?.trim().toUpperCase();
+        const lectura = leerDatosVehiculo(formData);
+        if (lectura.error) return { error: lectura.error };
 
-        const marca = formData.get("marca")?.trim();
-        const modelo = formData.get("modelo")?.trim();
-        const tipo = formData.get("tipo")?.trim();
+        const { datos } = lectura;
 
-        const departamentoId = Number(formData.get("departamentoId"));
-
-        const operativo = formData.get("operativo") === "on";
-
-        // Validar campos
-        if (!matricula || !marca || !modelo || !tipo) {
-            return {
-                error: "Todos los campos obligatorios deben estar completos",
-            };
-        }
-
-        if (!Number.isInteger(departamentoId) || departamentoId <= 0) {
-            return {
-                error: "Selecciona un departamento válido",
-            };
-        }
-
-        // Comprobar que existe el vehículo
         const vehiculoActual = await prisma.vehiculo.findUnique({
-            where: { id },
+            where: { id: vehiculoId },
         });
 
         if (!vehiculoActual) {
@@ -252,12 +264,11 @@ export async function actualizarVehiculo(id, formData) {
             };
         }
 
-        // Comprobar matrícula duplicada
         const existente = await prisma.vehiculo.findFirst({
             where: {
-                matricula,
+                matricula: datos.matricula,
                 id: {
-                    not: id,
+                    not: vehiculoId,
                 },
             },
         });
@@ -268,9 +279,7 @@ export async function actualizarVehiculo(id, formData) {
             };
         }
 
-        // Procesar fotografía
         let foto = formData.get("foto");
-
         const validacion = validarImagen(foto);
 
         if (typeof validacion === "string") {
@@ -286,26 +295,22 @@ export async function actualizarVehiculo(id, formData) {
                 };
             }
         } else {
-            // Mantener la fotografía anterior
             foto = vehiculoActual.foto;
         }
 
-        // Actualizar vehículo
+        const cambioDepartamento =
+            vehiculoActual.departamentoId !== datos.departamentoId;
+
         await prisma.vehiculo.update({
-            where: { id },
+            where: { id: vehiculoId },
             data: {
-                matricula,
-                marca,
-                modelo,
-                tipo,
-                operativo,
+                ...datos,
                 foto,
-                departamentoId,
+                ...(cambioDepartamento ? { empleados: { set: [] } } : {}),
             },
         });
 
-        revalidatePath("/apartados/vehiculos");
-        revalidatePath(`/apartados/vehiculos/${id}`);
+        revalidarVistasVehiculo(vehiculoId);
 
         return {
             type: "success",

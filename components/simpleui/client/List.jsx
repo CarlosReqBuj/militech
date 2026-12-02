@@ -10,6 +10,7 @@ export function List({
     direction = "asc",
     actions,
     card,
+    entidad,
     children,
 }) {
     const Card = card ?? CardEmpty;
@@ -113,6 +114,7 @@ export function List({
                                 prefix={prefix}
                                 data={data}
                                 actions={actions}
+                                entidad={entidad}
                             />
                         ))}
                 </div>

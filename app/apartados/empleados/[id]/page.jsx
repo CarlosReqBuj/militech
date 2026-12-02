@@ -3,8 +3,8 @@ import { prisma } from "@/lib/prisma";
 import Anterior from "@/components/BotonFlechaAnterior";
 import DetalleDato from "@/components/DetalleDato";
 import ListaEntidad from "@/components/ListaEntidad";
-import { CardDepartamento } from "@/components/departamentos/CardDepartamento";
-import BotonEliminarEmpleado from "@/components/empleados/BotonEliminarEmpleado";
+import CardEntidad from "@/components/CardEntidad";
+import BotonEliminarEntidad from "@/components/BotonEliminarEntidad";
 import BotonModificarEmpleado from "@/components/empleados/BotonModificarEmpleado";
 
 export default function Page({ params }) {
@@ -114,7 +114,8 @@ async function InfoEmpleado({ params }) {
 "
             >
                 <div className="w-full sm:w-auto sm:min-w-[160px]">
-                    <BotonEliminarEmpleado
+                    <BotonEliminarEntidad
+                        entidad="empleado"
                         id={empleadoId}
                         nombre={`${nombre} ${apellidos}`}
                     />
@@ -170,7 +171,7 @@ async function InfoEmpleado({ params }) {
                     <div className="mb-4 text-xl font-bold text-yellow-300">
                         Departamento
                     </div>
-                    <CardDepartamento data={departamento} />
+                    <CardEntidad entidad="departamento" data={departamento} />
                 </section>
 
                 <section className="min-w-0 overflow-x-auto rounded-xl border-4 border-yellow-300 p-3 sm:p-4">

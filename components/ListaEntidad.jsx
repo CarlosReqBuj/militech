@@ -1,10 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { List } from "@/components/simpleui";
 import { ListRojo } from "@/components/ListRojo";
-import { CardEmpleado } from "@/components/empleados/CardEmpleado";
-import { CardVehiculo } from "@/components/vehiculos/CardVehiculo";
-import { CardDepartamento } from "@/components/departamentos/CardDepartamento";
-import CardProyecto from "@/components/proyectos/CardProyecto";
+import CardEntidad from "@/components/CardEntidad";
 
 export default async function ListaEntidad({ entidad, departamentoId, empleadoId, vehiculoId, proyectoId }) {
     if (entidad === "empleado") {
@@ -21,7 +18,7 @@ export default async function ListaEntidad({ entidad, departamentoId, empleadoId
         }));
 
         return (
-            <List card={CardEmpleado} data={empleados} sort="nombre" columns={[
+            <List card={CardEntidad} entidad={entidad} data={empleados} sort="nombre" columns={[
                 { name: "nombre", label: "Nombre" },
                 { name: "apellidos", label: "Apellidos" },
                 { name: "alias", label: "Alias" },
@@ -41,7 +38,7 @@ export default async function ListaEntidad({ entidad, departamentoId, empleadoId
         });
 
         return (
-            <List card={CardVehiculo} data={vehiculos} sort="matricula" columns={[
+            <List card={CardEntidad} entidad={entidad} data={vehiculos} sort="matricula" columns={[
                 { name: "matricula", label: "Matricula" },
                 { name: "marca", label: "Marca" },
                 { name: "modelo", label: "Modelo" },
@@ -55,7 +52,7 @@ export default async function ListaEntidad({ entidad, departamentoId, empleadoId
         const departamentos = await prisma.departamento.findMany({});
 
         return (
-            <List card={CardDepartamento} data={departamentos} sort="nombre" columns={[
+            <List card={CardEntidad} entidad={entidad} data={departamentos} sort="nombre" columns={[
                 { name: "nombre", label: "Nombre" },
             ]}>
                 <div className="text-xl font-bold">Lista departamentos</div>
@@ -84,7 +81,7 @@ export default async function ListaEntidad({ entidad, departamentoId, empleadoId
         }));
 
         return (
-            <ListRojo prefix="proyectos" card={CardProyecto} data={proyectos} sort="codigo" columns={[
+            <ListRojo prefix="proyectos" card={CardEntidad} entidad={entidad} data={proyectos} sort="codigo" columns={[
                 { name: "codigo", label: "Código" },
                 { name: "nombre", label: "Nombre" },
                 { name: "estado", label: "Estado" },

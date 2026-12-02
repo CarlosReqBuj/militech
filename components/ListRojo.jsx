@@ -10,6 +10,7 @@ export function ListRojo({
     direction = "asc",
     actions,
     card,
+    entidad,
     children,
 }) {
     const Card = card ?? CardEmpty;
@@ -110,6 +111,7 @@ export function ListRojo({
                                 prefix={prefix}
                                 data={data}
                                 actions={actions}
+                                entidad={entidad}
                             />
                         ))}
                 </div>

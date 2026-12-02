@@ -3,9 +3,9 @@ import Anterior from "@/components/BotonFlechaAnterior";
 import DetalleDato from "@/components/DetalleDato";
 import { prisma } from "@/lib/prisma";
 import ListaEntidad from "@/components/ListaEntidad";
-import CardEntidad from "@/components/CardEntidad";
+import { CardDepartamento } from "@/components/departamentos/CardDepartamento";
 import { Modal } from "@/components/simpleui";
-import BotonEliminarEntidad from "@/components/BotonEliminarEntidad";
+import BotonEliminarVehiculo from "@/components/vehiculos/BotonEliminarVehiculo";
 import BotonModificarVehiculo from "@/components/vehiculos/BotonModificarVehiculo";
 
 export default function Page({ params }) {
@@ -99,10 +99,9 @@ async function InfoVehiculo({ params }) {
                 sm:gap-4"
             >
                 <div className="w-full sm:w-auto sm:min-w-[160px]">
-                    <BotonEliminarEntidad
-                        entidad="vehiculo"
+                    <BotonEliminarVehiculo
                         id={vehiculoId}
-                        data={{ matricula }}
+                        matricula={matricula}
                     />
                 </div>
 
@@ -167,7 +166,7 @@ async function InfoVehiculo({ params }) {
                     <div className="mb-4 text-xl font-bold text-yellow-300">
                         Departamento
                     </div>
-                    <CardEntidad entidad="departamento" data={departamento} />
+                    <CardDepartamento data={departamento} />
                 </section>
 
                 <section className="min-w-0 overflow-x-auto rounded-xl border-4 border-yellow-300 p-3 sm:p-4">

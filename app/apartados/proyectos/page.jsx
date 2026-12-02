@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Anterior from "@/components/BotonFlechaAnterior";
+import AnteriorRojo from "@/components/BotonFlechaAnteriorRojo";
 import ListaEntidad from "@/components/ListaEntidad";
 
 export default function Proyectos() {
@@ -22,7 +22,7 @@ export default function Proyectos() {
                 sm:p-8"
             >
                 <div className="absolute left-4 top-4 sm:left-6 sm:top-6">
-                    <Anterior color="rojo" />
+                    <AnteriorRojo />
                 </div>
 
                 <h1
